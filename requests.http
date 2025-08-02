@@ -1,0 +1,24 @@
+## Send Files to post and process
+POST http://localhost:8000/analisar
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="files"; filename="cv.pdf"
+Content-Type: application/pdf
+
+< ./cv.pdf
+--boundary
+Content-Disposition: form-data; name="query"
+
+Essa pessoa é Data Enginner?
+
+--boundary
+Content-Disposition: form-data; name="request_id"
+
+123e4567-e89b-12d3-a456-426614174000
+--boundary
+Content-Disposition: form-data; name="user_id"
+
+usuario_teste
+
+--boundary--

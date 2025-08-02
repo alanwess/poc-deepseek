@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pytesseract
+Pillow
+python-multipart
+transformers
+pymongo
+PyMuPDF

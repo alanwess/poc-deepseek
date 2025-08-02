@@ -1,0 +1,61 @@
+
+openapi: 3.0.0
+info:
+  title: Resume Submition Analyzer
+  version: "1.0.0"
+  description: |
+    API para análise de currículos via upload de arquivos PDF ou imagem.
+    Permite geração de resumos ou perguntas baseadas no conteúdo dos currículos.
+
+paths:
+  /analyse:
+    post:
+      summary: Analisar currículos e retornar resumos ou respostas a perguntas.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                files:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+                  description: Lista de arquivos PDF, JPEG ou PNG
+                query:
+                  type: string
+                  description: Pergunta sobre os currículos (opcional)
+                request_id:
+                  type: string
+                  format: uuid
+                  description: ID único da requisição
+                user_id:
+                  type: string
+                  description: Identificador do solicitante
+      responses:
+        '200':
+          description: Resumos ou respostas com justificativas
+          content:
+            application/json:
+              examples:
+                sumarios:
+                  summary: Exemplo de resumo
+                  value:
+                    sumarios:
+                      - nome_arquivo: "curriculo1.pdf"
+                        sumario: "Engenheiro com 10 anos de experiência em Python e AWS..."
+                      - nome_arquivo: "curriculo2.png"
+                        sumario: "Desenvolvedor Fullstack com experiência em React e Node.js..."
+                respostas:
+                  summary: Exemplo de resposta com query
+                  value:
+                    query: "Qual desses currículos melhor atende a vaga de Engenheiro de Software com experiência em Python?"
+                    respostas:
+                      - curriculo_index: 0
+                        resposta: "curriculo1.pdf"
+                        score: 0.95
+                      - curriculo_index: 1
+                        resposta: "curriculo2.png"
+                        score: 0.67
